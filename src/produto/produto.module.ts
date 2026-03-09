@@ -6,6 +6,7 @@ import { ProdutoController } from "./controller/produto.controller";
 import { CategoriaModule } from "../categoria/categoria.module";
 
 
+
 @Module({
     imports:[TypeOrmModule.forFeature([Produto]), CategoriaModule],
     controllers: [ProdutoController],

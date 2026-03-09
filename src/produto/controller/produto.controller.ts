@@ -50,6 +50,7 @@ export class ProdutoController{
         return this.produtoService.findAllByQuant(maior, menor)
     }
 
+    
     @Post()
     @HttpCode(HttpStatus.CREATED)
     create(@Body() produto: Produto): Promise<Produto>{

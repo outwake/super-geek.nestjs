@@ -25,11 +25,12 @@ export class Produto{
     @Column({type: "decimal", precision: 8, scale: 2, transformer: new NumericTransformer()})
     preco: number;
 
+    
     //Quantidade
     @Column({ type: "int", nullable: false })
     quant: number;
 
-    
+
     //FOTOS
     @Column()
     foto:string;

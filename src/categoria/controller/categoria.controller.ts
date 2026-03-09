@@ -4,7 +4,6 @@ import { Categoria } from "../entities/categoria.entity";
 
 
 
-
 @Controller("/categorias")
 
 export class CategoriaController{

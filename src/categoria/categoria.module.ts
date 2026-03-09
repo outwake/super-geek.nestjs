@@ -12,4 +12,5 @@ import { CategoriaController } from "./controller/categoria.controller";
     exports: [CategoriaService]
 })
 
+
 export class CategoriaModule{}

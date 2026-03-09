@@ -15,7 +15,7 @@ export class ProdutoService{
         private produtoRepository: Repository<Produto>
     ){}
 
-    //ACHAR TODOS
+    //PROCURAR TODOS
     async findAll(): Promise<Produto[]>{
         return this.produtoRepository.find({
             relations:{
@@ -23,9 +23,9 @@ export class ProdutoService{
             }
 
         });
-
     }
 
+    //PROCURAR POR ID
     async findById(id: number): Promise<Produto>{
         const produto = await this.produtoRepository.findOne({
             where: {
@@ -41,6 +41,7 @@ export class ProdutoService{
         return produto;       
     }
 
+    //PROCURAR POR TITULO
     async findAllByTitulo(titulo: string): Promise<Produto[]>{
         return this.produtoRepository.find({
             where:{
@@ -56,10 +57,13 @@ export class ProdutoService{
     async FindAllByPrecoMaior(preco: number): Promise<Produto[]>{
         const maior = await this.produtoRepository.find({
            where:{ 
-            preco: MoreThan(preco)},
+            preco: MoreThan(preco)}, //Para valores acima de preco
             relations:{
                 categoria: true
-            }
+            },
+            order: {
+            preco: "ASC"
+        }
         })
 
         if(!maior.length)
@@ -72,10 +76,13 @@ export class ProdutoService{
         const menor = await this.produtoRepository.find({
             
             where: {
-                preco: LessThan(preco)},
+                preco: LessThan(preco)}, //Para valores abaixo de preco
             relations:{
                 categoria: true
-            }    
+            },    
+            order: {
+            preco: "DESC"
+        }
         })
 
         if(!menor.length)
@@ -83,7 +90,7 @@ export class ProdutoService{
         return menor; 
     }
 
-    //QUANTIDADE
+    //QUANTIDADE MAIOR E MENOR
     async findAllByQuant(maior?: number, menor?: number): Promise<Produto[]> {
 
     if(maior){
@@ -105,11 +112,12 @@ export class ProdutoService{
     })
     }
         
-
+    //CRIAR PRODUTO
     async create(produto: Produto): Promise<Produto>{
      return await this.produtoRepository.save(produto);
     }
 
+    //ATUALIZAR PRODUTO
     async update(produto: Produto): Promise<Produto>{
         if (!produto.id || produto.id<= 0)
            throw new HttpException("O Id do produto é inválido!!", HttpStatus.BAD_REQUEST);
@@ -119,6 +127,7 @@ export class ProdutoService{
         return await this.produtoRepository.save(produto);
     }
 
+    // DELETAR PRODUTO
     async delete(id: number): Promise<DeleteResult>{
         await this.findById(id);
 
